@@ -13,7 +13,7 @@ raise "Cannot discover integration LDAP port: #{error}" unless status.success?
 ldap_port = Integer(address.strip.rpartition(':').last)
 
 # Load the deployed Rack entry point, including every plugin.
-Capybara.app = Rack::Builder.parse_file(File.expand_path('../../config.ru', __dir__)).first
+Capybara.app = Rack::Builder.parse_file(File.expand_path('../../config.ru', __dir__))
 Capybara.default_driver = :rack_test
 
 # Never use the developer's LDAP settings, even when running against local config.
