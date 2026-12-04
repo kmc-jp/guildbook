@@ -2,8 +2,9 @@ source 'https://rubygems.org'
 
 gem 'rake'
 gem 'rack'
+gem 'rackup'
 
-gem 'sinatra', '~> 2.2'
+gem 'sinatra', '~> 4.2'
 gem 'sinatra-contrib'
 
 gem 'base64'
