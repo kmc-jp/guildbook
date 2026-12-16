@@ -4,8 +4,11 @@
     "strict": true,
     "isolatedModules": true,
     "target": "es2017",
+    "lib": ["ES2017", "DOM", "DOM.Iterable"],
     "module": "esNext",
     "esModuleInterop": true,
-    "moduleResolution": "node"
-  }
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["javascript"]
 }

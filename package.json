@@ -8,7 +8,8 @@
   },
   "scripts": {
     "build": "rspack build --mode production",
-    "serve": "rspack serve --mode development"
+    "serve": "rspack serve --mode development",
+    "typecheck:node": "tsc -p tsconfig.node.json"
   },
   "repository": {
     "type": "git",
@@ -39,6 +40,7 @@
     "zxcvbn": "^4.4.2"
   },
   "devDependencies": {
-    "@rspack/dev-server": "^2.2.3"
+    "@rspack/dev-server": "^2.2.3",
+    "@types/node": "^20.19.0"
   }
 }

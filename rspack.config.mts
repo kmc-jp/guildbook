@@ -3,7 +3,8 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 
-import { rspack } from '@rspack/core';
+import { defineConfig } from '@rspack/cli';
+import { rspack, type Compiler, type Configuration } from '@rspack/core';
 import cssnano from 'cssnano';
 import { TsCheckerRspackPlugin } from 'ts-checker-rspack-plugin';
 
@@ -13,7 +14,7 @@ const { Compilation, sources } = rspack;
 
 // Rack reads the entrypoint files in load order and adds the asset URL prefix.
 class AssetManifestPlugin {
-  apply(compiler) {
+  apply(compiler: Compiler) {
     compiler.hooks.thisCompilation.tap('AssetManifestPlugin', compilation => {
       compilation.hooks.processAssets.tap({
         name: 'AssetManifestPlugin',
@@ -40,7 +41,7 @@ class AssetManifestPlugin {
 }
 
 class GzipAssetsPlugin {
-  apply(compiler) {
+  apply(compiler: Compiler) {
     compiler.hooks.thisCompilation.tap('GzipAssetsPlugin', compilation => {
       compilation.hooks.processAssets.tapPromise({
         name: 'GzipAssetsPlugin',
@@ -59,7 +60,7 @@ class GzipAssetsPlugin {
   }
 }
 
-export default (_env, argv) => {
+export default defineConfig((_env, argv): Configuration => {
   const isProduction = argv.mode === 'production';
   const context = path.join(import.meta.dirname, 'javascript');
   const packs = readdirSync(path.join(context, 'packs')).filter(pack => !pack.startsWith('.'));
@@ -150,4 +151,4 @@ export default (_env, argv) => {
       },
     },
   };
-};
+});
