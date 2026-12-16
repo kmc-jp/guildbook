@@ -5,7 +5,6 @@ import { gzip } from 'node:zlib';
 
 import { defineConfig } from '@rspack/cli';
 import { rspack, type Compiler, type Configuration } from '@rspack/core';
-import cssnano from 'cssnano';
 import { TsCheckerRspackPlugin } from 'ts-checker-rspack-plugin';
 
 const manifestFilename = 'assets-manifest.json';
@@ -100,15 +99,6 @@ export default defineConfig((_env, argv): Configuration => {
           type: 'css',
           use: [
             {
-              loader: 'postcss-loader',
-              options: {
-                sourceMap: true,
-                postcssOptions: {
-                  plugins: [cssnano()],
-                },
-              },
-            },
-            {
               loader: 'resolve-url-loader',
               options: { sourceMap: true },
             },
@@ -135,7 +125,6 @@ export default defineConfig((_env, argv): Configuration => {
       splitChunks: {
         chunks: 'all',
       },
-      minimizer: [new rspack.SwcJsMinimizerRspackPlugin()],
     },
     devtool: 'source-map',
     devServer: {
