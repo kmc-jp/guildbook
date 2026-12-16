@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
@@ -8,6 +8,9 @@ import { rspack, type Compiler, type Configuration } from '@rspack/core';
 import { TsCheckerRspackPlugin } from 'ts-checker-rspack-plugin';
 
 const manifestFilename = 'assets-manifest.json';
+const fontAwesomeRoot = path.join(import.meta.dirname, 'node_modules/@fortawesome/fontawesome-free');
+const { version: fontAwesomeVersion } = JSON.parse(readFileSync(path.join(fontAwesomeRoot, 'package.json'), 'utf8'));
+const iconDirectory = `icons/fontawesome-${fontAwesomeVersion}`;
 const gzipAsset = promisify(gzip);
 const { Compilation, sources } = rspack;
 
@@ -19,11 +22,13 @@ class AssetManifestPlugin {
         name: 'AssetManifestPlugin',
         stage: Compilation.PROCESS_ASSETS_STAGE_REPORT,
       }, () => {
-        const files = Object.fromEntries(compilation.getAssets().map(({ name, info }) => {
-          const [filename] = name.split(/[?#]/, 1);
-          const [source] = (info.sourceFilename ?? filename).split(/[?#]/, 1);
-          return [path.basename(source), filename];
-        }));
+        const files = Object.fromEntries(compilation.getAssets()
+          .filter(({ name }) => !name.startsWith(`${iconDirectory}/`))
+          .map(({ name, info }) => {
+            const [filename] = name.split(/[?#]/, 1);
+            const [source] = (info.sourceFilename ?? filename).split(/[?#]/, 1);
+            return [path.basename(source), filename];
+          }));
         const entrypoints = Object.fromEntries([...compilation.entrypoints].map(([name, entrypoint]) => {
           const files = entrypoint.getFiles();
           return [name, { assets: {
@@ -32,7 +37,7 @@ class AssetManifestPlugin {
           } }];
         }));
         compilation.emitAsset(manifestFilename, new sources.RawSource(
-          JSON.stringify({ ...files, entrypoints }, null, 2),
+          JSON.stringify({ ...files, iconDirectory, entrypoints }, null, 2),
         ));
       });
     });
@@ -104,6 +109,13 @@ export default defineConfig((_env, argv): Configuration => {
       extensions: ['.ts', '.tsx', '.js'],
     },
     plugins: [
+      new rspack.CopyRspackPlugin({
+        patterns: [{
+          context: path.join(fontAwesomeRoot, 'svgs/solid'),
+          from: '*.svg',
+          to: `${iconDirectory}/[name][ext]`,
+        }],
+      }),
       new TsCheckerRspackPlugin({
         async: false,
         typescript: { configFile: path.join(import.meta.dirname, 'tsconfig.json') },
