@@ -95,18 +95,8 @@ export default defineConfig((_env, argv): Configuration => {
           },
         },
         {
-          test: /\.scss$/,
+          test: /\.css$/,
           type: 'css',
-          use: [
-            {
-              loader: 'resolve-url-loader',
-              options: { sourceMap: true },
-            },
-            {
-              loader: 'sass-loader',
-              options: { sourceMap: true },
-            },
-          ],
         },
       ],
     },
