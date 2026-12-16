@@ -1,5 +1,5 @@
 import 'bootstrap';
-import '../src/app.scss';
+import '../src/app.css';
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll<HTMLFormElement>('form.needs-validation').forEach(form => {
