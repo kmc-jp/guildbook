@@ -32,16 +32,12 @@ x-kmc-PhoneticGivenName:: 44GT44G+44Gh
 userPassword: integration-password
 mail: komachi@example.test
 telephoneNumber: 000-0000-0000
-postalCode: 000-0000
-postalAddress:: 44OG44K544OI55So5L2P5omA
 description: Integration test member
 x-kmc-Generation: 42
 x-kmc-IsKUMember: FALSE
 x-kmc-UniversityDepartment:: 44OG44K544OI5aSn5a2mIOODhuOCueODiOWtpumDqA==
 x-kmc-UniversityStatus: B2
 x-kmc-UniversityMatricYear: 2018
-x-kmc-Lodging: FALSE
-x-kmc-AddressIsPublic: TRUE
 x-kmc-LastModified: 20240401000000Z
 
 dn: uid=chie,ou=users,dc=example,dc=test

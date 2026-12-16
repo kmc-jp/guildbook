@@ -44,8 +44,6 @@ module GuildBook
 
     def edit(uid, bind_uid, bind_password, attrs, update_last_modified: true)
       attrs['cn'] = "#{attrs['givenName']} #{attrs['sn']}"
-      attrs['x-kmc-Lodging'] = attrs['x-kmc-Lodging'] ? 'TRUE' : 'FALSE' # fixme
-      attrs['x-kmc-AddressIsPublic'] = attrs['x-kmc-AddressIsPublic'] ? 'TRUE' : 'FALSE' # fixme
       attrs['x-kmc-IsKUMember'] = attrs['x-kmc-IsKUMember']=="TRUE" ? 'TRUE' : 'FALSE' # fixme
 
       ssh_public_keys = attrs.delete('sshPublicKey')
@@ -131,9 +129,8 @@ module GuildBook
       sn sshPublicKey x-kmc-PhoneticSurname givenName x-kmc-PhoneticGivenName
       x-kmc-UniversityDepartment x-kmc-UniversityStatus x-kmc-UniversityMatricYear
       x-kmc-Alias title x-kmc-Generation description
-      postalCode postalAddress x-kmc-Lodging
       telephoneNumber x-kmc-MailForwardingAddress
-      x-kmc-AddressIsPublic x-kmc-IsKUMember x-kmc-KUDepartment x-kmc-KUStudentNumber
+      x-kmc-IsKUMember x-kmc-KUDepartment x-kmc-KUStudentNumber
     ]
 
     def update_attribute(conn, dn, key, value)

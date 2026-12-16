@@ -69,16 +69,6 @@ RSpec.describe 'GuildBook integration tests', type: :feature do
     expect(Date.parse(user['x-kmc-LastModified'].first)).to eq(Date.today)
   end
 
-  it 'renders the university roster' do
-    visit '/!univ'
-    expect(page.status_code).to eq(200)
-    expect(page).to have_css('table#members')
-    expect(page).to have_content('構成員名簿')
-    within 'table#members' do
-      expect(page).not_to have_content('烏丸 こまち')
-    end
-  end
-
   it 'renders the checklist' do
     visit '/!checklist'
     expect(page.status_code).to eq(200)
