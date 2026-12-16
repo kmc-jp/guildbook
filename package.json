@@ -1,11 +1,15 @@
 {
-  "packageManager": "npm@6.14.15",
+  "packageManager": "npm@11.20.0",
   "name": "guildbook",
   "version": "0.1.0",
   "description": "LDAP-based address book interface",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
-    "build": "webpack --mode production",
-    "serve": "webpack serve --mode development"
+    "build": "rspack build --mode production",
+    "serve": "rspack serve --mode development",
+    "typecheck:node": "tsc -p tsconfig.node.json"
   },
   "repository": {
     "type": "git",
@@ -19,36 +23,19 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^5.15.4",
     "@popperjs/core": "^2.11.2",
-    "@types/compression-webpack-plugin": "^9.0.0",
-    "@types/glob": "^7.2.0",
-    "@types/js-yaml": "^4.0.5",
-    "@types/mini-css-extract-plugin": "^2.4.0",
-    "@types/webpack-assets-manifest": "^5.0.2",
-    "@types/webpack-dev-server": "^4.7.1",
+    "@rspack/cli": "^2.3.7",
+    "@rspack/core": "^2.3.7",
     "@types/zxcvbn": "^4.4.1",
     "bootstrap": "^5.1.3",
-    "compression-webpack-plugin": "^9.2.0",
-    "css-loader": "^6.5.1",
-    "cssnano": "^6.0.0",
-    "file-loader": "^6.2.0",
-    "glob": "^7.2.0",
-    "js-yaml": "^4.1.0",
-    "mini-css-extract-plugin": "^2.4.6",
-    "postcss": "^8.4.31",
-    "postcss-loader": "^7.2.4",
     "resolve-url-loader": "^5.0.0",
     "sass": "^1.47.0",
-    "sass-loader": "^12.4.0",
-    "style-loader": "^3.3.1",
-    "ts-loader": "^9.2.6",
-    "ts-node": "^10.4.0",
-    "typescript": "^4.5.4",
-    "webpack": "^5.94.0",
-    "webpack-assets-manifest": "^5.0.6",
-    "webpack-cli": "^4.9.1",
+    "sass-loader": "~16.0.8",
+    "ts-checker-rspack-plugin": "^2.0.0",
+    "typescript": "^5.9.3",
     "zxcvbn": "^4.4.2"
   },
   "devDependencies": {
-    "webpack-dev-server": "^4.7.2"
+    "@rspack/dev-server": "^2.2.3",
+    "@types/node": "^20.19.0"
   }
 }
