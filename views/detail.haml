@@ -26,9 +26,6 @@
     %td
       - if user['telephoneNumber'].first
         %a{href: "tel:#{user['telephoneNumber'].first}"}= user['telephoneNumber'].first
-  %tr
-    %th 住所
-    %td #{user['postalCode'].first} #{user['postalAddress'].first}
   - if user['x-kmc-KUDepartment'].first||user['x-kmc-UniversityDepartment'].first
     %tr
       %th 所属

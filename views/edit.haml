@@ -72,27 +72,6 @@
           - input_userattr user, 'telephoneNumber', id: 'edit-telephone-number', type: :text, required: true, placeholder: '090-XXXX-YYYY', pattern: '\d+-\d+-\d+'
     %div.row
       %div.col-12.col-lg-2.mb-2
-        %label{for: 'edit-postal-code'}
-          郵便番号
-          %span.form-required *
-        %div
-          - input_userattr user, 'postalCode', id: 'edit-postal-code', required: true, placeholder: '606-8501', pattern: '\d{3}-\d{4}'
-      %div.col-12.col-lg-10.mb-2
-        %label{for: 'edit-postal-address'}
-          住所
-          %span.form-required *
-        %div.input-group
-          - input_userattr user, 'postalAddress', id: 'edit-postal-address', required: true, placeholder: '京都市左京区吉田本町 工学部10号館アパート123号'
-          %span.input-group-append
-            %label.input-group-text
-              - input_userattr user, 'x-kmc-Lodging', type: :checkbox, value: 'true', checked: user['x-kmc-Lodging'].first == 'TRUE', class: ''
-              下宿
-      %div.col-12.mb-2
-        %label
-          - input_userattr user, 'x-kmc-AddressIsPublic', type: :checkbox, value: 'true', checked: user['x-kmc-AddressIsPublic'].first == 'TRUE', class: ''
-          郵便番号と住所を他の部員に公開
-    %div.row
-      %div.col-12.col-lg-2.mb-2
         %label{for: 'edit-is-kyoto-university'}
           所属
           %span.form-required *
