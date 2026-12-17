@@ -18,6 +18,10 @@ module WebpackHelpers
     asset_paths(name, type).map {|path| "#{assets_base_uri}#{path}" }
   end
 
+  def icon_uri(name)
+    "#{assets_base_uri}#{manifest.fetch('iconDirectory')}/#{name}.svg"
+  end
+
   private
 
   MANIFEST_PATH = 'public/assets/assets-manifest.json'.freeze

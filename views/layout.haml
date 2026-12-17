@@ -19,7 +19,7 @@
             - navlinks.sort_by{|navlink| navlink[:order] }.each do |navlink|
               %li.nav-item
                 %a.nav-link{href: navlink[:href]}
-                  %span.fas{class: "fa-#{navlink[:icon]}", title: navlink[:text]}
+                  %span.nav-icon{style: "--nav-icon: url('#{icon_uri(navlink[:icon])}')", title: navlink[:text], aria: {hidden: 'true'}}
                   %span.navbar-autotext= navlink[:text]
           %form{action: absolute_uri(), role: 'search'}
             %div.input-group

@@ -1,6 +1,4 @@
 @import "bootstrap/dist/css/bootstrap.css";
-@import "@fortawesome/fontawesome-free/css/fontawesome.css";
-@import "@fortawesome/fontawesome-free/css/solid.css";
 
 body {
   padding-top: 5rem;
@@ -48,6 +46,15 @@ meter.password-strength {
   font-size: 1.5em;
   vertical-align: -.25em;
   line-height: 0;
+}
+
+.nav-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  mask: var(--nav-icon) center / contain no-repeat;
 }
 
 ul.inline-list {
