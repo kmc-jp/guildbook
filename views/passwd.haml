@@ -30,11 +30,11 @@
       編集者
     %div.container
       %div.row
-        %div.col-12.col-lg-5.mb-2
-          %label.sr-only{for: 'bind-uid'} ログイン名
+        %div.col-12.col-lg.mb-2
+          %label{for: 'bind-uid'} ログイン名
           %input#bind-uid.form-control.no-validation{name: '$bind_uid', value: bind_uid, required: true, autocomplete: 'username', placeholder: 'combat'}
-        %div.col-12.col-lg-5.mb-2
-          %label.sr-only{for: 'bind-password'} 現在のパスワード
+        %div.col-12.col-lg.mb-2
+          %label{for: 'bind-password'} 現在のパスワード
           %input#bind-password.form-control.no-validation{type: :password, name: '$bind_password', required: true, autocomplete: 'current-password', placeholder: 'Password'}
-        %div.col-12.col-lg-2.mb-2.d-grid
+        %div.col-12.col-lg-auto.mb-2.d-grid.align-self-end
           %input.btn.btn-primary{type: :submit, value: 'パスワード変更'}

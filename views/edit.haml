@@ -105,21 +105,17 @@
         %label{for: 'edit-university-matric-year'}
           入学年
         %div.input-group
-          %span.input-group-prepend
-            %span.input-group-text 西暦
+          %span.input-group-text 西暦
           - input_userattr user, 'x-kmc-UniversityMatricYear', type: :number, placeholder: Date.today.academic_year, min: 1950, max: 2050
-          %span.input-group-append
-            %span.input-group-text 年度入学
+          %span.input-group-text 年度入学
       %div.col-12.col-lg-6.mb-2
         %label{for: 'edit-university-matric-year'}
           代
           %span.form-required *
         %div.input-group
-          %span.input-group-prepend
-            %span.input-group-text 第
+          %span.input-group-text 第
           - input_userattr user, 'x-kmc-Generation', required: true, type: :number, placeholder: Date.today.academic_year - 1976, min: 1
-          %span.input-group-append
-            %span.input-group-text 代
+          %span.input-group-text 代
     %div.row
       %div.col-12.mb-2
         %label{for: 'edit-mail-forwarding-address'}
@@ -145,10 +141,10 @@
     %div.container
       %div.row
         %div.col-12.col-lg-5.mb-2
-          %label.sr-only{for: 'bind-uid'} ログイン名
+          %label{for: 'bind-uid'} ログイン名
           %input#bind-uid.form-control.no-validation{name: '$bind_uid', value: remote_user || user['uid'].first, required: true, placeholder: 'combat'}
         %div.col-12.col-lg-5.mb-2
-          %label.sr-only{for: 'bind-password'} パスワード
+          %label{for: 'bind-password'} パスワード
           %input#bind-password.form-control.no-validation{type: :password, name: '$bind_password', required: true, placeholder: 'Password'}
-        %div.col-12.col-lg-2.mb-2.d-grid
+        %div.col-12.col-lg-2.mb-2.d-grid.align-self-end
           %button.btn.btn-primary{type: :submit, name: 'action', value: 'update'} 保存
