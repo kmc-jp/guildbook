@@ -9,7 +9,7 @@
     != javascript_tag('app', defer: true)
     != yield_content :html_head
   %body
-    %nav.navbar.navbar-expand-md.navbar-dark.bg-dark.fixed-top
+    %nav.navbar.navbar-expand-md.bg-dark.fixed-top{data: {bs: {theme: 'dark'}}}
       %div.container-fluid
         %a.navbar-brand{href: settings.brand['uri']}= settings.brand['name']
         %button.navbar-toggler{data: {bs: {toggle: 'collapse', target: '#navbarContent'}}}
@@ -21,10 +21,9 @@
                 %a.nav-link{href: navlink[:href]}
                   %span.nav-icon{style: "--nav-icon: url('#{icon_uri(navlink[:icon])}')", title: navlink[:text], aria: {hidden: 'true'}}
                   %span.navbar-autotext= navlink[:text]
-          %form{action: absolute_uri(), role: 'search'}
+          %form{action: absolute_uri(), role: 'search', data: {bs: {theme: 'light'}}}
             %div.input-group
               %input.form-control{type: :search, name: 'q'}
-              %div.input-group-append
-                %button.btn.btn-secondary{type: :submit} 検索
+              %button.btn.btn-secondary{type: :submit} 検索
     %main.container{role: 'main'}
       != yield
