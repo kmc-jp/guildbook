@@ -8,6 +8,7 @@
     "module": "esNext",
     "esModuleInterop": true,
     "moduleResolution": "bundler",
+    "allowArbitraryExtensions": true,
     "types": []
   },
   "include": ["javascript"]
