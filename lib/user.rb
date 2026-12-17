@@ -22,22 +22,6 @@ module GuildBook
       do_search(Net::LDAP::Filter.eq('uid', uid)).first or raise Sinatra::NotFound
     end
 
-    def get_auth(uid, bind_uid, bind_password)
-      attributes = ['*']
-      filter = Net::LDAP::Filter.eq('uid', uid)
-
-      # or raise Sinatra::NotFound
-      Net::LDAP.open_uri(uri) do |conn|
-        dn = Net::LDAP::DN.new('uid', uid, conn.base)
-        bind_dn = Net::LDAP::DN.new('uid', bind_uid, conn.base)
-
-        if !conn.bind(method: :simple, username: bind_dn, password: bind_password)
-          raise Error, conn.get_operation_result.message
-        end
-        conn.search(filter: filter, attributes: attributes)
-      end.collect(&:fix_encoding!).first or raise Sinatra::NotFound
-    end
-
     def get_many(uids)
       do_search(uids.collect {|uid| Net::LDAP::Filter.eq('uid', uid) }.inject(:|))
     end

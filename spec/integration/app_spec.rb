@@ -44,20 +44,22 @@ RSpec.describe 'GuildBook integration tests', type: :feature do
     end
   end
 
-  it 'rejects an incorrect password before displaying the editor' do
+  it 'rejects an incorrect password when saving a profile' do
     visit '/komachi/edit'
+    original_description = find_field('description').value
+    fill_in 'description', with: 'Unsaved edit'
     fill_in 'bind-password', with: 'incorrect-password'
-    click_button '送信'
+    click_button '保存'
     expect(page).to have_css('.alert-danger')
-    expect(page).not_to have_button('保存')
-    expect(page).not_to have_field('edit-surname')
+    expect(page).to have_field('description', with: 'Unsaved edit')
+
+    visit '/komachi/edit'
+    expect(page).to have_field('description', with: original_description)
   end
 
-  it 'authenticates, edits a profile, and reads the saved LDAP attributes' do
+  it 'opens the editor directly and saves profile changes with a valid password' do
     visit '/komachi'
     click_link '編集'
-    fill_in 'bind-password', with: 'integration-password'
-    click_button '送信'
     expect(page).to have_field('edit-surname', with: 'Karasuma')
     fill_in 'description', with: 'Updated through Capybara'
     fill_in 'bind-password', with: 'integration-password'
