@@ -23,6 +23,8 @@ jobs:
     - name: Install npm modules
       run: |
         npm ci
+    - name: Type-check frontend
+      run: npm run typecheck
     - name: Build assets
       run: |
         npm run build

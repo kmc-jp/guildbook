@@ -9,6 +9,7 @@
   "scripts": {
     "build": "rspack build --mode production",
     "serve": "rspack serve --mode development",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:node": "tsc -p tsconfig.node.json"
   },
   "repository": {
@@ -28,7 +29,7 @@
     "@types/zxcvbn": "^4.4.1",
     "bootstrap": "^5.1.3",
     "ts-checker-rspack-plugin": "^2.0.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "zxcvbn": "^4.4.2"
   },
   "devDependencies": {
