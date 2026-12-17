@@ -4,6 +4,7 @@ RSpec.describe 'GuildBook integration tests', type: :feature do
   it 'lists active users and follows a profile link' do
     visit '/'
     expect(page.status_code).to eq(200)
+    expect(page.response_headers['Cache-Control']).to eq('private, no-cache')
     within '#basic-list' do
       expect(page).to have_link('komachi')
       expect(page).to have_link('chie')

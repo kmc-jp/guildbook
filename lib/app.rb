@@ -15,7 +15,23 @@ require_relative 'webpack_helpers'
 require_relative 'ku_departments_helpers'
 
 module GuildBook
+  class HtmlCacheControl
+    def initialize(app)
+      @app = app
+    end
+
+    def call(env)
+      status, headers, body = @app.call(env)
+      if headers['content-type'].to_s.split(';', 2).first == 'text/html'
+        headers['cache-control'] ||= 'private, no-cache'
+      end
+      [status, headers, body]
+    end
+  end
+
   class App < Sinatra::Base
+    use HtmlCacheControl
+
     configure :development do
       require 'sinatra/reloader'
       register Sinatra::Reloader
