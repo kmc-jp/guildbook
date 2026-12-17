@@ -82,6 +82,7 @@ export default defineConfig((_env, argv): Configuration => {
     output: {
       path: path.join(import.meta.dirname, 'public/assets'),
       publicPath,
+      ...(isProduction ? { filename: '[name].[contenthash].js' } : {}),
     },
     module: {
       rules: [
