@@ -9,6 +9,7 @@
   "scripts": {
     "build": "rspack build --mode production",
     "serve": "rspack serve --mode development",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:node": "tsc -p tsconfig.node.json"
   },
   "repository": {

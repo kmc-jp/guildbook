@@ -117,10 +117,10 @@ export default defineConfig((_env, argv): Configuration => {
           to: `${iconDirectory}/[name][ext]`,
         }],
       }),
-      new TsCheckerRspackPlugin({
+      ...(isProduction ? [] : [new TsCheckerRspackPlugin({
         async: false,
         typescript: { configFile: path.join(import.meta.dirname, 'tsconfig.json') },
-      }),
+      })]),
       new AssetManifestPlugin(),
       ...(isProduction ? [new GzipAssetsPlugin()] : []),
     ],
