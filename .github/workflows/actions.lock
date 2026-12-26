@@ -10,7 +10,7 @@ workflows:
         - 'actions/checkout@v4.4.0'
         - 'actions/setup-node@v4.4.0'
         - 'actions/upload-artifact@v4.6.2'
-        - 'ruby/setup-ruby@v1.332.0'
+        - 'ruby/setup-ruby@v1.350.0'
 dependencies:
     'actions/checkout@v3.7.0':
         ref: 'v3.7.0'
@@ -37,8 +37,8 @@ dependencies:
         commit: 'sha1-b8d3b6e8af63cde30bdc382c0bc28114f4346c88'
         owner_id: 9919
         repo_id: 259445878
-    'ruby/setup-ruby@v1.332.0':
-        ref: 'v1.332.0'
-        commit: 'sha1-b1da4809b005e0178fe08a1d57317bffc00b7b4c'
+    'ruby/setup-ruby@v1.350.0':
+        ref: 'v1.350.0'
+        commit: 'sha1-f884dc15baee04711bdc8ba045734660bee089a8'
         owner_id: 210414
         repo_id: 231208785

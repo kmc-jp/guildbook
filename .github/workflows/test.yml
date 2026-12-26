@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4.4.0
-    - uses: ruby/setup-ruby@v1.332.0
+    - uses: ruby/setup-ruby@v1.350.0
       with:
         ruby-version: .ruby-version
         bundler-cache: true
